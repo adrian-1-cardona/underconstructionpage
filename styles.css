@@ -1,0 +1,365 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0e38f3 0%, #4a4b5b 100%);
+    min-height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Construction Scene */
+.construction-scene {
+    position: absolute;
+    bottom: 10%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+/* Construction Sphere */
+.sphere {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+.sphere-body {
+    width: 80px;
+    height: 80px;
+    background: radial-gradient(circle at 30% 30%, #ff8c5a, #ff6b35, #e55a2b);
+    border-radius: 50%;
+    position: relative;
+    box-shadow: 
+        0 10px 20px rgba(0, 0, 0, 0.3),
+        inset -5px -5px 10px rgba(0, 0, 0, 0.2);
+    filter: drop-shadow(0 5px 15px rgba(255, 107, 53, 0.4));
+}
+
+.sphere-highlight {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    width: 25px;
+    height: 25px;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.2));
+    border-radius: 50%;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+/* Dust Particles */
+.dust-particles {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    top: -50px;
+    left: -60px;
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: float 4s ease-in-out infinite;
+}
+
+.particle:nth-child(1) {
+    top: 20px;
+    left: 30px;
+    animation-delay: -0.5s;
+}
+
+.particle:nth-child(2) {
+    top: 40px;
+    left: 80px;
+    animation-delay: -1s;
+}
+
+.particle:nth-child(3) {
+    top: 60px;
+    left: 120px;
+    animation-delay: -1.5s;
+}
+
+.particle:nth-child(4) {
+    top: 80px;
+    left: 50px;
+    animation-delay: -2s;
+}
+
+.particle:nth-child(5) {
+    top: 100px;
+    left: 90px;
+    animation-delay: -2.5s;
+}
+
+/* Content Styles */
+.content {
+    text-align: center;
+    color: white;
+    z-index: 10;
+    position: relative;
+}
+
+.logo {
+    margin-bottom: 30px;
+}
+
+.logo-text {
+    font-size: 4rem;
+    font-weight: 700;
+    background: linear-gradient(45deg, #ff6b35, #f7931e, #ffd700);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 3s ease-in-out infinite;
+    text-shadow: 0 0 30px rgba(255, 107, 53, 0.5);
+}
+
+.main-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    animation: fadeInUp 1s ease-out 0.3s both;
+}
+
+.description {
+    font-size: 1.2rem;
+    font-weight: 300;
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    opacity: 0.9;
+    animation: fadeInUp 1s ease-out 0.6s both;
+}
+
+/* Progress Bar */
+.progress-bar {
+    width: 300px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 4px;
+    overflow: hidden;
+    margin: 30px auto;
+    animation: fadeInUp 1s ease-out 0.9s both;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff6b35, #f7931e);
+    border-radius: 4px;
+    animation: progressLoad 3s ease-out 1.2s both;
+}
+
+.eta {
+    font-size: 1rem;
+    font-weight: 400;
+    margin-bottom: 40px;
+    opacity: 0.8;
+    animation: fadeInUp 1s ease-out 1.2s both;
+}
+
+.contact-info {
+    animation: fadeInUp 1s ease-out 1.5s both;
+}
+
+.contact-info p {
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.email-link {
+    color: #ffd700;
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.email-link:hover {
+    color: #ff6b35;
+    text-shadow: 0 0 10px rgba(255, 107, 53, 0.5);
+}
+
+/* Background Elements */
+.bg-elements {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.gear {
+    position: absolute;
+    border: 3px solid rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+    animation: rotate 20s linear infinite;
+}
+
+.gear-1 {
+    width: 100px;
+    height: 100px;
+    top: 20%;
+    right: 10%;
+    animation-duration: 15s;
+}
+
+.gear-2 {
+    width: 60px;
+    height: 60px;
+    top: 60%;
+    left: 15%;
+    animation-duration: 25s;
+    animation-direction: reverse;
+}
+
+.blueprint-lines {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: blueprintMove 30s linear infinite;
+}
+
+/* Animations */
+@keyframes bounce {
+    0%, 100% { 
+        transform: translateY(0) scale(1);
+    }
+    50% { 
+        transform: translateY(-10px) scale(1.05);
+    }
+}
+
+@keyframes shimmer {
+    0%, 100% { 
+        opacity: 0.8;
+        transform: scale(1);
+    }
+    50% { 
+        opacity: 0.4;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes float {
+    0%, 100% { 
+        transform: translateY(0) translateX(0);
+        opacity: 0;
+    }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    50% { 
+        transform: translateY(-30px) translateX(10px);
+        opacity: 0.8;
+    }
+}
+
+@keyframes gradientShift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes progressLoad {
+    from { width: 0%; }
+    to { width: 75%; }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes blueprintMove {
+    from { transform: translate(0, 0); }
+    to { transform: translate(50px, 50px); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .logo-text {
+        font-size: 3rem;
+    }
+    
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .description {
+        font-size: 1rem;
+        padding: 0 20px;
+    }
+    
+    .progress-bar {
+        width: 250px;
+    }
+    
+    .sphere {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .sphere-body {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .sphere-highlight {
+        top: 12px;
+        left: 15px;
+        width: 18px;
+        height: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .logo-text {
+        font-size: 2.5rem;
+    }
+    
+    .main-title {
+        font-size: 1.5rem;
+    }
+    
+    .progress-bar {
+        width: 200px;
+    }
+}
